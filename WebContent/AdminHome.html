@@ -1,56 +1,336 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<meta charset="ISO-8859-1">
-<title>E-Trains</title>
-<link rel="stylesheet" href="UserHome_Css.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Trains | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #071b35, #123e67, #176b87);
+            color: white;
+        }
+
+        /* Header */
+
+        header {
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(3, 17, 35, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease;
+        }
+
+        .hd {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: white;
+            padding: 11px 15px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .navigation a:hover {
+            background: white;
+            color: #123e67;
+            transform: translateY(-4px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.2);
+        }
+
+        .navigation .logout {
+            background: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .navigation .logout:hover {
+            background: #c0392b;
+            color: white;
+        }
+
+        /* Main Content */
+
+        .container {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-card {
+            width: 100%;
+            max-width: 850px;
+            padding: 65px 35px;
+            text-align: center;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: fadeUp 1.2s ease;
+        }
+
+        .train-icon {
+            font-size: 75px;
+            display: inline-block;
+            animation: trainBounce 2s infinite ease-in-out;
+        }
+
+        .welcome-card h2 {
+            font-size: 36px;
+            margin: 20px 0 15px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .welcome-card h2 span {
+            color: #65d6ff;
+        }
+
+        .welcome-card p {
+            font-size: 17px;
+            color: #d7e9f5;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 13px 25px;
+            background: linear-gradient(90deg, #087bb5, #18a5c9);
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0,150,220,0.25);
+        }
+
+        /* Floating background circles */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            animation: float 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .circle.one {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 5%;
+        }
+
+        .circle.two {
+            width: 250px;
+            height: 250px;
+            bottom: 5%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .circle.three {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.65);
+            font-size: 13px;
+        }
+
+        /* Animations */
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes trainBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-35px) rotate(15deg);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navigation {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hd {
+                font-size: 21px;
+            }
+
+            .welcome-card {
+                padding: 45px 20px;
+            }
+
+            .welcome-card h2 {
+                font-size: 27px;
+            }
+
+            .welcome-card p {
+                font-size: 15px;
+            }
+
+            .navigation a {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-	<header>
-		<h1 class="hd">National Ticket Booking Spot</h1>
-		<div class="home">
-			<p class="menu">
-				<a href="AdminHome.html">Home</a>
-			</p>
-		</div>
-		<div class="home">
-			<p class="menu">
-				<a href="adminviewtrainfwd">View Trains</a>
-			</p>
-		</div>
-		<div class="home">
-			<p class="menu">
-				<a href="adminsearchtrainfwd">Search By TrainNo</a>
-			</p>
-		</div>
 
-		<div class="home">
-			<p class="menu">
-				<a href="addtrainfwd">Add Train</a>
-			</p>
-		</div>
-		<div class="home">
-			<p class="menu">
-				<a href="cancletrainfwd">Delete Train </a>
-			</p>
-		</div>
-		<div class="home">
-			<p class="menu">
-				<a href="updatetrain">Update Train Details</a>
-			</p>
-		</div>
-		<div class="home">
-			<p class="menu">
-				<a href="adminlogout">Logout</a>
-			</p>
-		</div>
-	</header>
-	
-	<div class='tab'>
-		<p class='menu'> Hey, Admin ! Welcome to our new NITRTC Website
-		</p>
-	</div>
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
 
+    <header>
+
+        <h1 class="hd">🚆 National Ticket Booking Spot</h1>
+
+        <nav class="navigation">
+
+            <a href="AdminHome.html">⌂ Home</a>
+
+            <a href="adminviewtrainfwd">🚆 View Trains</a>
+
+            <a href="adminsearchtrainfwd">🔍 Search Train</a>
+
+            <a href="addtrainfwd">➕ Add Train</a>
+
+            <a href="cancletrainfwd">🗑 Delete Train</a>
+
+            <a href="updatetrain">✎ Update Train</a>
+
+            <a href="adminlogout" class="logout">↪ Logout</a>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-card">
+
+            <div class="train-icon">🚄</div>
+
+            <h2>
+                Welcome Back, <span>Admin!</span>
+            </h2>
+
+            <p>
+                Welcome to the National Ticket Booking Spot.
+                Manage train schedules, add new trains,
+                update train information and monitor
+                railway booking operations from one place.
+            </p>
+
+            <div class="highlight">
+                Your Railway Management Dashboard
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 National Ticket Booking Spot | All Rights Reserved
+    </footer>
 
 </body>
 </html>
