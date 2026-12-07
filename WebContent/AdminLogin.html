@@ -1,32 +1,249 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>E-Trains</title>
-<link rel="stylesheet" href="UserHome_Css.css">
-</head>
-<body>
-	<header>
-		<h1 class="hd">National Ticket Booking Spot</h1>
-		<div class="main">
-			<span class="menu"> <a href="UserLogin.html">Login as User</a>
-			</span> <span class="menu"> <a href="UserRegister.html">New User
-					Register</a>
-			</span> <span class="menu"> <a href="AdminLogin.html">Login as
-					Admin</a>
-			</span>
-		</div>
-	</header>
-	
-	<div class="tab green">Admin Login</div>
-	<form action="adminlogin" class="tab brown" method="post">
-		<br />UserName: <input type="text" name="uname"
-			placeholder="Enter Your EmailId"><br />
-		<br /> Password: <input type="password" name="pword"><br />
-		<br /> <input type="submit" value=" LOGIN "><br />
 
-	</form>
-	<br />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Trains | Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071b35, #123e67, #176b87);
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+        }
+
+        header {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(4, 18, 37, 0.75);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .hd {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .main {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #fff;
+            padding: 10px 17px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .menu a:hover {
+            background: #fff;
+            color: #123e67;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            background: #fff;
+            color: #172b42;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e7f2fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5deea;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #176baf;
+            box-shadow: 0 0 0 3px rgba(23,107,175,0.12);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #1262a3, #1687b4);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(18,98,163,0.25);
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hd {
+                font-size: 21px;
+            }
+
+            .main {
+                justify-content: center;
+            }
+
+            .login-card {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="hd">🚆 National Ticket Booking Spot</h1>
+
+        <div class="main">
+            <span class="menu">
+                <a href="UserLogin.html">User Login</a>
+            </span>
+
+            <span class="menu">
+                <a href="UserRegister.html">New User Register</a>
+            </span>
+
+            <span class="menu">
+                <a href="AdminLogin.html">Admin Login</a>
+            </span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="login-card">
+
+            <div class="icon">🔐</div>
+
+            <h2>Admin Login</h2>
+
+            <p class="subtitle">
+                Welcome back! Sign in to manage railway bookings.
+            </p>
+
+            <form action="adminlogin" method="post">
+
+                <div class="form-group">
+                    <label for="uname">Username / Email ID</label>
+                    <input
+                        type="text"
+                        id="uname"
+                        name="uname"
+                        placeholder="Enter your email ID"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pword">Password</label>
+                    <input
+                        type="password"
+                        id="pword"
+                        name="pword"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    LOGIN TO ADMIN PANEL →
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 National Ticket Booking Spot. All Rights Reserved.
+    </footer>
 
 </body>
 </html>
